@@ -364,6 +364,22 @@
         '<path d="M108 47 Q110 45 112 47 L112 119 Q110 117 108 119Z" fill="#E9B96E"/>' +
         '<path d="M110 50 L110 128" stroke="#8A6A35" stroke-width="2" stroke-linecap="round"/>');
     },
+    sat: function (id, o) {
+      var oznake = '';
+      for (var i = 0; i < 12; i++) {
+        var cetvrtina = i % 3 === 0;
+        oznake += '<path d="M110 27 L110 34" transform="rotate(' + (i * 30) + ' 110 68)" stroke="' +
+          (cetvrtina ? '#C0623B' : '#B9AE9C') + '" stroke-width="' + (cetvrtina ? 3 : 2) + '" stroke-linecap="round"/>';
+      }
+      return svg('sat', '0 0 220 150',
+        sjena(110, 140, 58) +
+        '<circle cx="110" cy="68" r="56" fill="#2A3F55"/><circle cx="110" cy="68" r="51" fill="#2F6E80"/>' +
+        '<circle cx="110" cy="68" r="46" fill="#FFFBF4" stroke="#D8C9B2" stroke-width="2"/>' +
+        oznake +
+        '<path d="M110 68 L86 54" stroke="#2A3F55" stroke-width="5" stroke-linecap="round"/>' +
+        '<path d="M110 68 L110 32" stroke="#C0623B" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<circle cx="110" cy="68" r="5" fill="#E9B96E" stroke="#8A6A35" stroke-width="1.5"/>');
+    },
     kalkulator: function (id, o) {
       var t = '';
       for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) t += '<rect x="' + (26 + c * 28) + '" y="' + (78 + r * 26) + '" width="22" height="18" rx="4" fill="' + (c === 3 ? '#C0623B' : '#E8DCCB') + '"/>';
